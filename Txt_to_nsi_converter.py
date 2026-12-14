@@ -6,6 +6,10 @@ import sys
 import os
 from pathlib import Path
 
+file_destination_format = ".nsi"
+
+is_file_to_read = 0
+
 file_destination = sys.argv[1]
 file_to_convert = sys.argv[2]
 if len(sys.argv) == 4:
@@ -15,14 +19,17 @@ if len(sys.argv) == 4:
         assert False, ("The file does not exist")
     if file_to_read_path.suffix.lower() != ".nsi":
         assert False, ("The file is not .nsi")
+    file_destination_format = ".txt"
+    file_to_read = open(file_to_read, "r")
+    index_to_convert = file_to_read.read()
+    is_file_to_read = 1
 
-file_destination = open(file_destination, "w")
-file_to_read = open(file_to_read, "r")
+
+file_destination = open(file_destination + file_destination_format , "w")
 if file_to_convert != "__":
     file_to_convert = open(file_to_convert, "r")
     text_to_convert = file_to_convert.read()
 
-index_to_convert = file_to_read.read()
 
 charList = "!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ \n"
 
@@ -81,9 +88,9 @@ def convert_method():
     Select the correct converting method
     """
     
-    if file_to_read:
+    if is_file_to_read == 1 :
         return 1
-    if file_to_convert:
+    elif is_file_to_read == 0:
         return 0
 
 if convert_method() == 1:
