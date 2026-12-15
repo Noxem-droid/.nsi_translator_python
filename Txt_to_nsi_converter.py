@@ -1,5 +1,6 @@
 """
 A little translator from .txt to .nsi file (just a bunch of number corresponding to character, more like a encode script) by Noxem 2026
+https://github.com/Noxem-droid/.nsi_translator_python
 """
 
 import sys
